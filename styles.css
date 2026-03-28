@@ -1,0 +1,40 @@
+h1 {
+    color:blueviolet;
+    text-align: center;
+}
+
+h2 {
+    text-align: center;
+}
+
+h3 {
+    text-align: center;
+}
+
+.botónsí {
+    background-color: green;
+    border: none;
+    color: white;
+    padding: 10px 30px;
+    text-align: center;
+    text-decoration: none;
+    display: center;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.botónno {
+    background-color: red;
+    border: none;
+    color: white;
+    padding: 10px 30px;
+    text-align: center;
+    text-decoration: none;
+    display: center;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.botones {
+    text-align: center;
+}

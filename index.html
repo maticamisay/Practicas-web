@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+    <title>Práctica Pokemon</title>
+</head>
+<body>
+    <h1>Consulta de pokemon</h1>
+    <h2>¡Bienvenido! En esta web podrás averiguar los 20 tipos de pokemones que existen, tan solo debes elegir si deseas continuar con la información en el botón de abajo.</h2>
+    <h3>¿Deseas hacer una consulta sobre los 20 tipos de pokemón que hay?</h3>
+    <div class="botones">
+        <button type="submit" class="botónsí" onclick="showpokemon()">Sí</button>
+        <button type="submit" class="botónno" onclick="hidepokemon()">No</button>
+    </div>
+    <div id="mostrarpokemon"></div>
+
+    <script>
+        // Paso 1 URL de la API
+        const pokemon = ('https://pokeapi.co/api/v2/pokemon?limit=20');
+        // Paso 2 Función para obtener y mostrar los datos
+        async function showpokemon()
+        {
+            // Paso 3 Petición Fetch
+            try
+            {
+                const pedido = await fetch(pokemon)
+                const result = await response.json();
+                // Paso 4 Manipulación de datos
+                const lista = document.getElementById('mostrarpokemon');
+                let listaHtml = '<ul>';
+                usuarios.forEach(usuario => {
+                    listaHtml += `<li>${name} - ${url}</li>`;
+                });
+                
+                listaHtml += '</ul>';
+                contenedor.innerHTML = listaHtml;
+            }
+            catch (error) {
+            console.error('Error:', error);
+            document.getElementById('mostrarpokemon').textContent = 'Error al cargar';
+            }
+        }
+        function hidepokemon()
+        {
+            alert("Has elegido no informarte sobre los 20 tipos de pokemon.");
+        }
+    </script>
+</body>
+</html>

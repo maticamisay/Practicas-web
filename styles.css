@@ -38,3 +38,57 @@ h3 {
 .botones {
     text-align: center;
 }
+
+/*.lista-pokemones {
+    background-color: rgb(222, 222, 222);
+    border-radius: 1rem;
+    padding: 1rem 2rem;
+    list-style: none;
+    
+
+    li {
+        border: 1px solid black;
+        border-radius: 0.8rem;
+        background-color: white;
+        padding: 1rem 1rem;
+        margin: 0.8rem 0;
+    }
+}*/
+
+/* con grid */
+.lista-pokemones {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    background-color: rgb(222, 222, 222);
+    border-radius: 1rem;
+    padding: 1rem 2rem;
+    list-style: none;
+
+    li {
+        border: 1px solid black;
+        border-radius: 0.8rem;
+        background-color: white;
+        padding: 1rem 1rem;
+        text-align: center;
+        h3 {
+            margin: 0;
+            font-size: 1.2rem;
+        }
+         p {
+            margin: 0;
+        }
+    }
+}
+table {
+    border-collapse: collapse;
+    width: 100%;
+    border-radius: 1rem;
+    th, td {
+        
+        border-radius: 0.8rem;
+        background-color: white;
+        padding: 1rem 1rem;
+        text-align: center;
+    }
+}

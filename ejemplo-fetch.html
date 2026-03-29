@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejemplo: Fetch con y sin Await</title>
+</head>
+<body>
+    <h1>Ejemplo: Fetch API</h1>
+    <p>Abrí la consola del navegador (F12 > Console) para ver los resultados.</p>
+    <button onclick="funcion()">Buscar SIN await</button>
+    <button onclick="asyncFuncion()">Buscar CON await</button>
+</body>
+  <script>
+    /*
+    ===================================================================
+    TEORÍA: FETCH API y PROMESAS
+    ===================================================================
+
+    fetch() es una función nativa del navegador que sirve para hacer
+    peticiones HTTP (GET, POST, PUT, DELETE, etc.) a un servidor.
+
+    Cuando llamamos a fetch(), NO devuelve los datos de inmediato.
+    En su lugar, devuelve una PROMESA (Promise).
+
+    Una Promesa es un objeto que representa un valor que TODAVÍA NO
+    existe, pero que existirá en el futuro (cuando el servidor responda).
+
+    Tiene 3 estados posibles:
+      - pending (pendiente): la petición se envió, esperando respuesta
+      - fulfilled (cumplida): el servidor respondió correctamente
+      - rejected (rechazada): hubo un error (red caída, URL inválida, etc.)
+
+    ===================================================================
+    PROBLEMA: Si no esperamos a que la promesa se resuelva, obtenemos
+    un objeto Promise en vez de los datos reales.
+
+    SOLUCIÓN: Usar async/await para "pausar" la ejecución hasta que
+    la promesa se resuelva y nos entregue los datos.
+    ===================================================================
+    */
+
+    // -----------------------------------------------------------
+    // EJEMPLO 1: Fetch SIN await (MAL - no espera la respuesta)
+    // -----------------------------------------------------------
+    const funcion = () => {
+        console.log("--- SIN AWAIT ---")
+        console.log("1. Ejecutando búsqueda...")
+
+        // fetch() devuelve una Promesa, pero como NO usamos await,
+        // el código sigue ejecutándose sin esperar la respuesta.
+        const data = fetch('https://pokeapi.co/api/v2/pokemon?limit=20')
+
+        // Esto imprime un objeto Promise (pendiente), NO los datos reales.
+        // Verás algo como: Promise {<pending>}
+        console.log("2. Resultado de fetch (sin await):", data)
+
+        // Esto da undefined porque 'data' es una Promise, no una Response.
+        // La propiedad .status solo existe en el objeto Response.
+        console.log("3. Status (será undefined):", data.status)
+
+        // Esta línea se ejecuta ANTES de que el servidor responda,
+        // porque no esperamos la promesa.
+        console.log("4. Terminando búsqueda (se ejecutó antes de recibir datos)")
+    }
+
+    // -----------------------------------------------------------
+    // EJEMPLO 2: Fetch CON await (BIEN - espera la respuesta)
+    // -----------------------------------------------------------
+    // "async" le dice a JavaScript que esta función va a usar "await".
+    const asyncFuncion = async () => {
+        console.log("--- CON AWAIT ---")
+        console.log("1. Ejecutando búsqueda...")
+
+        // "await" pausa la ejecución AQUÍ hasta que el servidor responda.
+        // Cuando responde, 'data' contiene el objeto Response real.
+        const data = await fetch('https://pokeapi.co/api/v2/pokemon?limit=20')
+
+        // Ahora sí tenemos el objeto Response con toda la info.
+        console.log("2. Resultado de fetch (con await):", data)
+
+        // Ahora sí podemos acceder al status HTTP (200 = éxito).
+        console.log("3. Status (será 200):", data.status)
+
+        console.log("4. Terminando búsqueda (se ejecutó DESPUÉS de recibir datos)")
+
+        // El cuerpo de la respuesta viene en formato "stream".
+        // .json() lo convierte a un objeto JavaScript que podemos usar.
+        // También necesita await porque es otra operación asíncrona.
+        const result = await data.json()
+
+        // Ahora 'result' tiene los datos parseados: un objeto con
+        // la propiedad 'results' que contiene el array de pokemones.
+        console.log("5. Datos parseados:", result)
+        console.log("6. Lista de pokemones:", result.results)
+    }
+
+    /*
+    ===================================================================
+    RESUMEN:
+    - fetch() siempre devuelve una Promise
+    - Sin await: obtenés Promise {<pending>} y no podés usar los datos
+    - Con await: el código espera y obtenés los datos reales
+    - await SOLO se puede usar dentro de funciones marcadas con "async"
+    - response.json() también devuelve una Promise, necesita await
+    ===================================================================
+
+    FLUJO DE UNA PETICIÓN FETCH COMPLETA:
+    1. fetch(url)              -> hace la petición HTTP al servidor
+    2. await fetch(url)        -> espera y devuelve un objeto Response
+    3. response.json()         -> convierte el body de la respuesta a JSON
+    4. await response.json()   -> espera y devuelve el objeto JavaScript
+    ===================================================================
+    */
+  </script>
+</html>

@@ -9,7 +9,34 @@
 <body>
     <h1>Consulta de pokemon</h1>
     <h2>¡Bienvenido! En esta web podrás averiguar los 20 tipos de pokemones que existen, tan solo debes elegir si deseas continuar con la información en el botón de abajo.</h2>
-    <h3>¿Deseas hacer una consulta sobre los 20 tipos de pokemón que hay?</h3>
+    <h3>¿Deseas hacer una co nsulta sobre los 20 tipos de pokemón que hay?</h3>
+    <table>
+       <thead>
+          <tr>
+             <th>nombre producto</th>
+             <th>precio</th>
+          </tr>
+         </thead>
+            <tbody>
+                <tr>
+                    <td>Pokebola</td>
+                    <td>$100</td>
+                </tr>
+                <tr>
+                    <td>Superball</td>
+                    <td>$200</td>
+                </tr>
+                <tr>
+                    <td>Ultraball</td>
+                    <td>$300</td>
+                </tr>
+                <tr>
+                    <td>Masterball</td>
+                    <td>$500</td>
+                </tr>
+            </tbody>
+    </table>
+        
     <div class="botones">
         <button type="submit" class="botónsí" onclick="showpokemon()">Sí</button>
         <button type="submit" class="botónno" onclick="hidepokemon()">No</button>
@@ -25,17 +52,22 @@
             // Paso 3 Petición Fetch
             try
             {
-                const pedido = await fetch(pokemon)
-                const result = await response.json();
+                const fetchPokemones = await fetch(pokemon)
+                console.log(fetchPokemones);
+                const resultadoPokemones = await fetchPokemones.json();
+                console.log(resultadoPokemones)
+                console.log(resultadoPokemones.results)
                 // Paso 4 Manipulación de datos
-                const lista = document.getElementById('mostrarpokemon');
-                let listaHtml = '<ul>';
-                usuarios.forEach(usuario => {
-                    listaHtml += `<li>${name} - ${url}</li>`;
+                const contenedorPokemones = document.getElementById('mostrarpokemon');
+                let listaHtml = '<ul class="lista-pokemones">';
+                resultadoPokemones.results.forEach(a => {
+                    console.log(a)
+                    listaHtml += `<li><h3>${a.name}</h3><p>${a.url}</p>
+                        <a href="${a.url}" target="_blank">Más información</a>
+                        </li>`;
                 });
-                
                 listaHtml += '</ul>';
-                contenedor.innerHTML = listaHtml;
+                contenedorPokemones.innerHTML = listaHtml;
             }
             catch (error) {
             console.error('Error:', error);
